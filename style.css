@@ -1138,4 +1138,29 @@ body.game-started .game-back-button {
 
     z-index: 100;
     white-space: nowrap;
+
+    /* FADE-IN EFFECT */
+    animation:
+    levelClearedFade 0.8s ease-out forwards,
+    levelClearedHover 2s ease-in-out 0.8s infinite;
+}
+
+/* LEVEL CLEARED ANIMATION */
+@keyframes levelClearedFade {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -40%) scale(0.8);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translate(-50%, -55%) scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
 }

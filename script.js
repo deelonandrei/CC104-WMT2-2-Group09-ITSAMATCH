@@ -131,6 +131,8 @@ restartButton.addEventListener("click", () => {
 // Next Level Button Sound
 nextLevelButton.addEventListener("click", () => {
 
+    victoryMessage.style.display = "none";
+
     playClickSound();
 
     if (!levelCompleted) return;
@@ -644,16 +646,30 @@ cards.forEach((card, index) => {
         // Play victory sound
         playVictorySound();
 
+        // Mark the level as completed
         levelCompleted = true;
-        nextLevelButton.disabled = false;
 
+        // Only show LEVEL CLEARED in levels 1 to 4
         if (currentLevel >= 1 && currentLevel <= 4) {
+
+        // Keep Next Level disabled
+        nextLevelButton.disabled = true;
+
+        // Show LEVEL CLEARED immediately
         victoryMessage.style.display = "block";
 
+        // Play victory sound
+        victorySound.currentTime = 0;
+        victorySound.play();
+
+        // Wait 10 seconds before hiding the text
         setTimeout(() => {
-        victoryMessage.style.display = "none";
-        }, 3000);
-        }
+
+        // Allow the player to continue
+        nextLevelButton.disabled = false;
+
+        }, 4000);
+    }
         
 
     }, 500);
