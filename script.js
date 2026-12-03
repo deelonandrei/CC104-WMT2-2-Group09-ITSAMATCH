@@ -721,7 +721,6 @@ cards.forEach((card, index) => {
     if (lives <= 0) {
         setTimeout(() => {
 
-        alert("No more lives! Restarting current level.");
 
         // Reset level status
         levelCompleted = false;
