@@ -33,8 +33,14 @@ function playVictorySound() {
 // Second Background Music (Gameplay)
 const gameMusic = new Audio("music/background-sec-song.mp3");
 
+// Level 5 Boss Battle Music
+const bossMusic = new Audio("music/boss-fight-sound.mp3");
+
 gameMusic.loop = true;
 gameMusic.volume = 0.5;
+
+bossMusic.loop = true;
+bossMusic.volume = 0.5;
 
 function playClickSound() {
 
@@ -53,6 +59,7 @@ let masterVolume = 0.5;
 // Apply volume to both songs
 backgroundMusic.volume = masterVolume;
 gameMusic.volume = masterVolume;
+bossMusic.volume = masterVolume;
 
 // Error Sound
 const errorSound = new Audio("music/error-card.mp3");
@@ -144,9 +151,16 @@ nextLevelButton.addEventListener("click", () => {
         return;
     }
 
-    // Go to next level
-    currentLevel++;
-    levelDisplay.textContent = "LEVEL " + currentLevel;
+    // Change music when entering Level 5
+    if (currentLevel === 5) {
+
+    gameMusic.pause();
+    gameMusic.currentTime = 0;
+
+    bossMusic.currentTime = 0;
+    bossMusic.play();
+
+    }
 
     // Reset level status
     levelCompleted = false;
@@ -195,11 +209,14 @@ startButton.addEventListener("click", () => {
     backgroundMusic.pause();
     backgroundMusic.currentTime = 0;
 
-    // Play second background music
-    gameMusic.currentTime = 0;
-    gameMusic.play().catch(error => {
-        console.log("Game music error:", error);
-    });
+    // Play the correct music depending on the level
+    if (currentLevel === 5) {
+        bossMusic.currentTime = 0;
+        bossMusic.play();
+    } else {
+        gameMusic.currentTime = 0;
+        gameMusic.play();
+    }
 
     // Fade the entire screen to black
     screenTransition.classList.add("active");
@@ -413,9 +430,12 @@ gameBackButton.addEventListener("click", function() {
         // Reset the START button
         startButton.disabled = false;
 
-        // Stop gameplay music
+        // Stop all gameplay music
         gameMusic.pause();
         gameMusic.currentTime = 0;
+
+        bossMusic.pause();
+        bossMusic.currentTime = 0;
 
         // Play main menu music
         backgroundMusic.currentTime = 0;
