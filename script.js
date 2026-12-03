@@ -20,7 +20,7 @@ function playCardAppearSound() {
 
 // Victory Sound
 const victorySound = new Audio("music/victory-sound.mp3");
-victorySound.volume = 1;
+victorySound.volume = 0.5;
 
 function playVictorySound() {
     victorySound.currentTime = 0;
@@ -35,10 +35,6 @@ const gameMusic = new Audio("music/background-sec-song.mp3");
 
 // Level 5 Boss Battle Music
 const bossMusic = new Audio("music/boss-fight-sound.mp3");
-
-gameMusic.loop = true;
-gameMusic.volume = 0.5;
-
 bossMusic.loop = true;
 bossMusic.volume = 0.5;
 
@@ -91,6 +87,16 @@ restartButton.addEventListener("click", () => {
 
     playClickSound();
     victoryMessage.style.display = "none";
+
+    // Reset level completion status
+    levelCompleted = false;
+    nextLevelButton.disabled = true;
+    nextLevelButton.textContent = "NEXT LEVEL";
+
+    // Reset selected cards
+    firstCard = null;
+    secondCard = null;
+    lockBoard = false;
 
     // Reset score and moves
     score = 0;
@@ -151,16 +157,30 @@ nextLevelButton.addEventListener("click", () => {
         return;
     }
 
+    
+    // Move to the next level
+    currentLevel++;
+    levelDisplay.textContent = "LEVEL " + currentLevel;
+
     // Change music when entering Level 5
     if (currentLevel === 5) {
 
+    // Stop normal gameplay music
     gameMusic.pause();
     gameMusic.currentTime = 0;
 
+    // Play final boss music
+    bossMusic.pause();
     bossMusic.currentTime = 0;
-    bossMusic.play();
 
-    }
+    bossMusic.play().catch(error => {
+        console.log("Boss music error:", error);
+    });
+
+    // Show final boss
+    showBoss();
+
+}
 
     // Reset level status
     levelCompleted = false;
@@ -322,6 +342,7 @@ volumeSlider.addEventListener("input", function() {
 
     backgroundMusic.volume = masterVolume;
     gameMusic.volume = masterVolume;
+    bossMusic.volume = masterVolume;
 
 });
 
@@ -510,6 +531,7 @@ let currentLevel = 1;
 const maxLevel = 5;
 
 const levelDisplay = document.getElementById("levelDisplay");
+levelDisplay.textContent = "LEVEL " + currentLevel;
 
 let levelCompleted = false;
 
@@ -663,33 +685,22 @@ cards.forEach((card, index) => {
 
         totalScoreDisplay.textContent = score;
 
-        // Play victory sound
+        // Play victory sound only once
         playVictorySound();
 
         // Mark the level as completed
         levelCompleted = true;
 
-        // Only show LEVEL CLEARED in levels 1 to 4
-        if (currentLevel >= 1 && currentLevel <= 4) {
-
-        // Keep Next Level disabled
-        nextLevelButton.disabled = true;
-
-        // Show LEVEL CLEARED immediately
+        // Show LEVEL CLEARED
         victoryMessage.style.display = "block";
 
-        // Play victory sound
-        victorySound.currentTime = 0;
-        victorySound.play();
+        // Disable Next Level temporarily
+        nextLevelButton.disabled = true;
 
-        // Wait 10 seconds before hiding the text
+        // Allow the player to continue after 4 seconds
         setTimeout(() => {
-
-        // Allow the player to continue
         nextLevelButton.disabled = false;
-
         }, 4000);
-    }
         
 
     }, 500);
@@ -762,17 +773,6 @@ cards.forEach((card, index) => {
                 card1.classList.remove("flipped");
                 card2.classList.remove("flipped");
 
-
-                if (lives <= 0) {
-                 alert("GAME OVER! You ran out of lives.");
-                
-                 lives = 9;
-                updateLivesDisplay();
-
-                resetCards();
-                return;
-            }
-
                 resetCards();
 
             }, 1000);
@@ -791,6 +791,19 @@ function resetCards() {
     secondCard = null;
     lockBoard = false;
 
+}
+
+// SHOW LEVEL 5 BOSS
+function showBoss() {
+
+    bossContainer.style.display = "block";
+
+    // Restart entrance animation
+    bossContainer.style.animation = "none";
+
+    void bossContainer.offsetWidth;
+
+    bossContainer.style.animation = "bossEntrance 1.5s ease-out forwards";
 }
 
 

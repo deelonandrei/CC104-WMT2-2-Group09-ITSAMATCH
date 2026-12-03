@@ -1164,3 +1164,59 @@ body.game-started .game-back-button {
     }
 
 }
+
+
+/* LEVEL 5 BOSS */
+.boss-container {
+    display: none;
+
+    position: absolute;
+    right: 20px;
+    bottom: -50px;
+
+    z-index: 10;
+
+    animation: bossEntrance 1.5s ease-out forwards;
+}
+
+.boss-container img {
+    width: 400px;
+    height: auto;
+
+    image-rendering: pixelated;
+
+    animation: bossFloat 3s ease-in-out infinite;
+}
+
+/* BOSS RISING ENTRANCE */
+@keyframes bossEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(300px) scale(0.5);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1.1);
+    }
+
+    80% {
+        transform: translateY(10px) scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* FLOATING BOSS EFFECT */
+@keyframes bossFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
