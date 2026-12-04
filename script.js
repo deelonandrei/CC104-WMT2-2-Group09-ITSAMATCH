@@ -30,6 +30,10 @@ function playVictorySound() {
     });
 }
 
+// Game Over Sound
+const gameOverSound = new Audio("music/game-over.mp3");
+gameOverSound.volume = 0.5;
+
 // Second Background Music (Gameplay)
 const gameMusic = new Audio("music/background-sec-song.mp3");
 
@@ -200,7 +204,7 @@ nextLevelButton.addEventListener("click", () => {
 
     gameMusic.play().catch(error => {
         console.log("Game music error:", error);
-    });
+    }); 
 
 }
 
@@ -748,6 +752,10 @@ if (matchedPairs === 6) {
 
         // Show GAME OVER
         gameOverMessage.style.display = "block";
+
+        // Play Game Over Sound
+        gameOverSound.currentTime = 0;
+        gameOverSound.play();
 
         // Stop the game
         lockBoard = true;
