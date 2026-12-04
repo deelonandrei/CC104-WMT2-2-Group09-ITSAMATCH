@@ -805,17 +805,15 @@ function resetCards() {
 
 }
 
-// SHOW LEVEL 5 BOSS
-function showBoss() {
+// Show Boss Incoming Message
+function showBossMessage() {
 
-    bossContainer.style.display = "block";
+    bossMessage.style.display = "block";
 
-    // Restart entrance animation
-    bossContainer.style.animation = "none";
-
-    void bossContainer.offsetWidth;
-
-    bossContainer.style.animation = "bossEntrance 1.5s ease-out forwards";
+    // Hide the message after 3 seconds
+    setTimeout(function() {
+        bossMessage.style.display = "none";
+    }, 3000);
 }
 
 
