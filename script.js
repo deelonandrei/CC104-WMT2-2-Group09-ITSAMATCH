@@ -79,14 +79,20 @@ const startButton = document.querySelector(".start-button");
 const restartButton = document.getElementById("restartButton");
 const nextLevelButton = document.getElementById("nextLevelButton");
 const victoryMessage = document.getElementById("victoryMessage");
+const gameOverMessage = document.getElementById("gameOverMessage");
+const bossMessage = document.getElementById("bossMessage");
 
-victoryMessage.style.display = "none";
+// Congratulations Message
+const winMessage = document.getElementById("winMessage");
 
 // Restart Button
 restartButton.addEventListener("click", () => {
 
     playClickSound();
     victoryMessage.style.display = "none";
+    gameOverMessage.style.display = "none";
+    winMessage.style.display = "none";
+    bossMessage.style.display = "none";
 
     // Reset level completion status
     levelCompleted = false;
@@ -144,7 +150,11 @@ restartButton.addEventListener("click", () => {
 // Next Level Button Sound
 nextLevelButton.addEventListener("click", () => {
 
+    // Hide messages from the previous level
     victoryMessage.style.display = "none";
+    winMessage.style.display = "none";
+    bossMessage.style.display = "none";
+    gameOverMessage.style.display = "none";
 
     playClickSound();
 
@@ -164,6 +174,9 @@ nextLevelButton.addEventListener("click", () => {
 
     // Change music when entering Level 5
     if (currentLevel === 5) {
+    
+    // Show BOSS INCOMING message
+    bossMessage.style.display = "block";
 
     // Stop normal gameplay music
     gameMusic.pause();
@@ -179,6 +192,15 @@ nextLevelButton.addEventListener("click", () => {
 
     // Show final boss
     showBoss();
+
+    } else {
+    // Play normal gameplay music for other levels
+    bossMusic.pause();
+    bossMusic.currentTime = 0;
+
+    gameMusic.play().catch(error => {
+        console.log("Game music error:", error);
+    });
 
 }
 
@@ -671,7 +693,8 @@ cards.forEach((card, index) => {
             // Reset selected cards
             resetCards();
 
-    if (matchedPairs === 6) {
+    
+if (matchedPairs === 6) {
 
     lockBoard = true;
 
@@ -694,18 +717,21 @@ cards.forEach((card, index) => {
         // Show LEVEL CLEARED
         victoryMessage.style.display = "block";
 
+        // Show CONGRATULATIONS only after Level 5
+        if (currentLevel === 5) {
+            winMessage.style.display = "block";
+        }
+
         // Disable Next Level temporarily
         nextLevelButton.disabled = true;
 
-        // Allow the player to continue after 4 seconds
         setTimeout(() => {
-        nextLevelButton.disabled = false;
+            nextLevelButton.disabled = false;
         }, 4000);
-        
 
     }, 500);
-
 }
+
 
         } else {
 
@@ -719,40 +745,16 @@ cards.forEach((card, index) => {
         updateScore(-2);
 
     if (lives <= 0) {
-        setTimeout(() => {
 
+        // Show GAME OVER
+        gameOverMessage.style.display = "block";
 
-        // Reset level status
-        levelCompleted = false;
-        nextLevelButton.disabled = true;
+        // Stop the game
+        lockBoard = true;
 
-         // Reset score, moves, and lives
-        score = 0;
-        scoreDisplay.textContent = 0;
-        totalScoreDisplay.textContent = 0;
-
-        moves = 0;
-        updateMovesDisplay();
-
-        matchedPairs = 0;
-        lives = 9;
-        updateLivesDisplay();
-
-        // Reset selected cards and board
-        firstCard = null;
-        secondCard = null;
-        lockBoard = false;
-
-        // Shuffle cards
-        cardValues.sort(() => Math.random() - 0.5);
-
-        // Reset every card
-        cards.forEach((card, index) => {
-        card.classList.remove("flipped", "matched");
-        updateCardPicture(card, cardValues[index]);
-        });
-
-        } , 500);
+        // Stop gameplay music
+        gameMusic.pause();
+        bossMusic.pause();
 
         return;
     }

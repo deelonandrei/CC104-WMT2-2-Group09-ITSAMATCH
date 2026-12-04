@@ -1017,7 +1017,7 @@ body.game-started .game-back-button {
 
     /* POSITION */
     top: 500px;
-    left: 1095px;
+    left: 950px;
 
     /* SIZE */
     width: 150px;
@@ -1106,6 +1106,7 @@ body.game-started .game-back-button {
 
 /* LEVEL COMPLETION MESSAGE */
 .victory-message {
+    display: none;
     font-family: 'PixelGame', sans-serif;
     font-size: 120px;
     color: #ffe27a;
@@ -1132,8 +1133,8 @@ body.game-started .game-back-button {
 
     /* POSITION */
     position: absolute;
-    top: 43%;
-    left: 40.30%;
+    top: 313px;
+    left: 461px;
     transform: translate(-50%, -50%);
 
     z-index: 100;
@@ -1219,4 +1220,174 @@ body.game-started .game-back-button {
     50% {
         transform: translateY(-5px);
     }
+}
+
+
+/* =================================
+   BOSS INCOMING MESSAGE
+================================= */
+
+.boss-message {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: max-content;
+    max-width: 90%;
+    box-sizing: border-box;
+    padding: 25px 45px;
+
+    font-family: 'PixelGame', sans-serif;
+    font-size: 200px;
+    color: #ff4242;
+    text-align: center;
+    white-space: nowrap;
+
+    /* TEXT OUTLINE AND GLOW */
+    text-shadow:
+        4px 4px 0 #000000,
+        -3px -3px 0 #000000,
+        3px -3px 0 #000000,
+        -3px 3px 0 #000000,
+        0 0 15px #ff0000,
+        0 0 30px #b30000;
+
+    /* WARNING BOX */
+    background: linear-gradient(
+        180deg,
+        #5c101c,
+        #250817
+    );
+
+    border: 6px solid #ff4242;
+
+    box-shadow:
+        0 0 0 5px #210711,
+        0 0 0 10px #a51d36,
+        8px 8px 0 #000000,
+        0 0 35px #ff0000;
+
+    z-index: 200;
+
+    animation: bossWarningEntrance 0.8s ease-out forwards;
+}
+
+/* BOSS WARNING ENTRANCE */
+@keyframes bossWarningEntrance {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    80% {
+        transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+
+/* =================================
+   CONGRATULATIONS MESSAGE
+================================= */
+
+.win-message {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: max-content;
+    max-width: 95%;
+    box-sizing: border-box;
+    padding: 30px 45px;
+
+    font-family: 'PixelGame', sans-serif;
+    font-size: 200px;
+    color: #ffe27a;
+    text-align: center;
+    white-space: nowrap;
+
+    /* GOLDEN TEXT GLOW */
+    text-shadow:
+        4px 4px 0 #75400b,
+        -3px -3px 0 #75400b,
+        3px -3px 0 #75400b,
+        -3px 3px 0 #75400b,
+        0 0 15px #ffdc55,
+        0 0 30px #ffae00;
+
+    /* ROYAL PURPLE BOX */
+    background: linear-gradient(
+        180deg,
+        #7135a8,
+        #35135f
+    );
+
+    border: 6px solid #ffe27a;
+
+    box-shadow:
+        0 0 0 5px #211638,
+        0 0 0 10px #d9a441,
+        8px 8px 0 #000000,
+        0 0 35px #ffd700;
+
+    z-index: 200;
+
+    animation: congratulationsEntrance 1s ease-out forwards;
+}
+
+/* CONGRATULATIONS ENTRANCE */
+@keyframes congratulationsEntrance {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2) rotate(-8deg);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.15) rotate(3deg);
+    }
+
+    80% {
+        transform: translate(-50%, -50%) scale(0.95) rotate(-2deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0);
+    }
+}
+
+/* GAME OVER MESSAGE */
+.game-over-message {
+    display: none;
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    z-index: 9999;
+
+    font-family: 'PixelGame', sans-serif;
+    font-size: 120px;
+    color: #ff3333;
+
+    text-shadow:
+        5px 5px 0px #000,
+        0px 0px 20px red;
 }
