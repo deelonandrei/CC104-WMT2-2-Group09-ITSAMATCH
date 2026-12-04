@@ -356,21 +356,24 @@ settingsClose.addEventListener("click", () => {
     settingsMenu.classList.remove("active");
 });
 
-// Update volume
+// Update Volume
 function updateVolume() {
-    backgroundMusic.volume = volumeSlider.value / 100;
-    volumeValue.textContent = volumeSlider.value + "%";
-}
 
-volumeSlider.addEventListener("input", function() {
-
+    // Get the slider value
     masterVolume = volumeSlider.value / 100;
 
+    // Apply volume to all music
     backgroundMusic.volume = masterVolume;
     gameMusic.volume = masterVolume;
     bossMusic.volume = masterVolume;
 
-});
+    // Update percentage text
+    volumeValue.textContent = volumeSlider.value + "%";
+
+}
+
+// Update volume while sliding
+volumeSlider.addEventListener("input", updateVolume);
 
 // Decrease volume
 volumeMinus.addEventListener("click", () => {
