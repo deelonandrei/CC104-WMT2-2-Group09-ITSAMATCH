@@ -1017,7 +1017,7 @@ body.game-started .game-back-button {
 
     /* POSITION */
     top: 500px;
-    left: 950px;
+    left: 930px;
 
     /* SIZE */
     width: 150px;
@@ -1134,7 +1134,7 @@ body.game-started .game-back-button {
     /* POSITION */
     position: absolute;
     top: 313px;
-    left: 461px;
+    left: 436px;
     transform: translate(-50%, -50%);
 
     z-index: 100;

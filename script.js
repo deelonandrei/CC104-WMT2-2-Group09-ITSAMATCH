@@ -183,7 +183,7 @@ nextLevelButton.addEventListener("click", () => {
     if (currentLevel === 5) {
     
     // Show BOSS INCOMING message
-    bossMessage.style.display = "block";
+    showBossMessage();
 
     // Stop normal gameplay music
     gameMusic.pause();
