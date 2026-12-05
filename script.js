@@ -143,6 +143,9 @@ restartButton.addEventListener("click", () => {
     });
 
     resetCards();
+    if (currentLevel === 5) {
+    startBossShuffle();
+}
 
     }, 600);
 
@@ -235,6 +238,14 @@ nextLevelButton.addEventListener("click", () => {
     });
 
     resetCards();
+
+    if (currentLevel === 5) {
+    startBossShuffle();
+} else {
+    stopBossShuffle();
+}
+
+
 
 });
 
@@ -461,6 +472,7 @@ const gameBackButton = document.getElementById("gameBackButton");
 gameBackButton.addEventListener("click", function() {
 
     playClickSound();
+    stopBossShuffle();
 
     // Fade the screen to black
     screenTransition.classList.add("active");
@@ -721,6 +733,8 @@ if (matchedPairs === 6) {
         // Mark the level as completed
         levelCompleted = true;
 
+        stopBossShuffle();
+
         // Show LEVEL CLEARED
         victoryMessage.style.display = "block";
 
@@ -816,5 +830,69 @@ function showBossMessage() {
     }, 3000);
 }
 
+// LEVEL 5 BOSS: Shuffle unmatched card positions every 5 seconds
+let bossShuffleInterval = null;
 
+function startBossShuffle() {
 
+    stopBossShuffle();
+
+    if (currentLevel !== 5 || levelCompleted) return;
+
+    bossShuffleInterval = setInterval(() => {
+
+        if (currentLevel !== 5 || levelCompleted ||
+            lockBoard || firstCard || secondCard) return;
+
+        const cardContainer = cards[0].parentElement;
+        const currentOrder = Array.from(cardContainer.querySelectorAll(".card"));
+
+        // Get only unmatched cards
+        const unmatchedCards = currentOrder.filter(card =>
+            !card.classList.contains("matched")
+        );
+
+        // Shuffle unmatched cards
+        for (let i = unmatchedCards.length - 1; i > 0; i--) {
+            const randomIndex = Math.floor(Math.random() * (i + 1));
+
+            [unmatchedCards[i], unmatchedCards[randomIndex]] =
+                [unmatchedCards[randomIndex], unmatchedCards[i]];
+        }
+
+        // Keep matched cards in their original positions
+        let nextIndex = 0;
+
+        const newOrder = currentOrder.map(card =>
+            card.classList.contains("matched")
+                ? card
+                : unmatchedCards[nextIndex++]
+        );
+
+       // Keep matched cards fixed in their positions
+        const slots = Array.from(cardContainer.children);
+
+        let unmatchedIndex = 0;
+
+        slots.forEach((card, index) => {
+        if (!card.classList.contains("matched")) {
+        slots[index] = unmatchedCards[unmatchedIndex++];
+    }
+});
+
+        // Reorder only unmatched cards
+        slots.forEach((card, index) => {
+        if (!card.classList.contains("matched")) {
+        cardContainer.appendChild(card);
+    }
+});
+
+    }, 5000);
+}
+
+function stopBossShuffle() {
+    if (bossShuffleInterval !== null) {
+        clearInterval(bossShuffleInterval);
+        bossShuffleInterval = null;
+    }
+}
