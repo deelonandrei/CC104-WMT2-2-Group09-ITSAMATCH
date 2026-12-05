@@ -1045,6 +1045,31 @@ body.game-started .game-back-button {
     z-index: 100;
 }
 
+/* LEVEL 5 TIMER */
+.level5-timer {
+    display: none;
+    position: absolute;
+    top: 560px;
+    left: 930px;
+    transform: translateY(0);
+    width: 150px;
+    padding: 13px 0;
+    background: #350a66;
+    border: 3px solid #ffcf70;
+    border-radius: 10px;
+    box-shadow:
+        0 5px 0 #1b1038,
+        0 0 10px rgba(255, 207, 112, 0.3);
+    font-family: 'PixelGame', sans-serif;
+    font-size: 25px;
+    font-weight: bold;
+    color: #ffcf70;
+    text-align: center;
+    text-shadow: 3px 3px #000000;
+    box-sizing: border-box;
+    z-index: 100;
+}
+
 .next-level-button:disabled {
     opacity: 0.5;
     cursor: not-allowed;

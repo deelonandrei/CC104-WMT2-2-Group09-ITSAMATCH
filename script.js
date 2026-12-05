@@ -242,11 +242,12 @@ nextLevelButton.addEventListener("click", () => {
 
     if (currentLevel === 5) {
     startBossShuffle();
+    startLevel5Timer();
 } else {
     stopBossShuffle();
+    clearInterval(level5TimerInterval);
+    level5TimerDisplay.style.display = "none";
 }
-
-
 
 });
 
@@ -570,6 +571,10 @@ function updateCardPicture(card, value) {
 }
 
 let currentLevel = 1;
+let level5Time = 300;
+let level5TimerInterval = null;
+const level5TimerDisplay = document.getElementById("level5Timer");
+level5TimerDisplay.style.display = "none";
 const maxLevel = 5;
 
 const levelDisplay = document.getElementById("levelDisplay");
@@ -733,6 +738,7 @@ if (matchedPairs === 6) {
 
         // Mark the level as completed
         levelCompleted = true;
+        clearInterval(level5TimerInterval);
 
         stopBossShuffle();
 
@@ -866,6 +872,7 @@ function startBossShuffle() {
                 [unmatchedCards[randomIndex], unmatchedCards[i]];
         }
 
+
         // Keep matched cards in their original positions
         let nextIndex = 0;
 
@@ -901,4 +908,31 @@ function stopBossShuffle() {
         clearInterval(bossShuffleInterval);
         bossShuffleInterval = null;
     }
+}
+
+function startLevel5Timer() {
+    clearInterval(level5TimerInterval);
+
+    level5Time = 300;
+    level5TimerDisplay.style.display = "block";
+
+    function updateTimerDisplay() {
+        let minutes = Math.floor(level5Time / 60);
+        let seconds = level5Time % 60;
+
+        level5TimerDisplay.textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+    }
+
+    updateTimerDisplay();
+
+    level5TimerInterval = setInterval(() => {
+        if (level5Time > 0) {
+            level5Time--;
+            updateTimerDisplay();
+        } else {
+            clearInterval(level5TimerInterval);
+        }
+    }, 1000);
 }
