@@ -85,6 +85,7 @@ const nextLevelButton = document.getElementById("nextLevelButton");
 const victoryMessage = document.getElementById("victoryMessage");
 const gameOverMessage = document.getElementById("gameOverMessage");
 const bossMessage = document.getElementById("bossMessage");
+const bossContainer = document.getElementById("bossContainer");
 
 // Congratulations Message
 const winMessage = document.getElementById("winMessage");
@@ -817,6 +818,11 @@ function resetCards() {
     secondCard = null;
     lockBoard = false;
 
+}
+
+// Show Level 5 Boss
+function showBoss() {
+    bossContainer.style.display = "block";
 }
 
 // Show Boss Incoming Message
