@@ -1017,7 +1017,7 @@ body.game-started .game-back-button {
 
     /* POSITION */
     top: 500px;
-    left: 930px;
+    left: 955px;
 
     /* SIZE */
     width: 150px;
@@ -1049,21 +1049,21 @@ body.game-started .game-back-button {
 .level5-timer {
     display: none;
     position: absolute;
-    top: 560px;
-    left: 930px;
+    top: 180px;
+    left: 1245px;
     transform: translateY(0);
-    width: 150px;
+    width: 200px;
     padding: 13px 0;
     background: #350a66;
-    border: 3px solid #ffcf70;
+    border: 3px solid #ff9470;
     border-radius: 10px;
     box-shadow:
         0 5px 0 #1b1038,
         0 0 10px rgba(255, 207, 112, 0.3);
     font-family: 'PixelGame', sans-serif;
-    font-size: 25px;
+    font-size: 50px;
     font-weight: bold;
-    color: #ffcf70;
+    color: #ff4000;
     text-align: center;
     text-shadow: 3px 3px #000000;
     box-sizing: border-box;

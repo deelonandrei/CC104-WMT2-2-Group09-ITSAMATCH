@@ -36,11 +36,13 @@ gameOverSound.volume = 0.5;
 
 // Second Background Music (Gameplay)
 const gameMusic = new Audio("music/background-sec-song.mp3");
+gameMusic.loop = true;
+gameMusic.volume = 0.2;
 
 // Level 5 Boss Battle Music
 const bossMusic = new Audio("music/boss-fight-sound.mp3");
 bossMusic.loop = true;
-bossMusic.volume = 0.5;
+bossMusic.volume = 0.2;
 
 function playClickSound() {
 
@@ -52,6 +54,16 @@ function playClickSound() {
     });
 
 }
+
+// Shuffle Sound Effects
+const laughSound = new Audio("music/evil-laugh.mp3");
+laughSound.volume = 0.5;
+
+const shuffleSound = new Audio("music/boss-power.mp3");
+shuffleSound.volume = 0.2;
+
+const secshuffSound = new Audio("music/boss-thunder.mp3");
+secshuffSound.volume = 0.3;
 
 // Master Volume
 let masterVolume = 0.5;
@@ -855,6 +867,24 @@ function startBossShuffle() {
 
         if (currentLevel !== 5 || levelCompleted ||
             lockBoard || firstCard || secondCard) return;
+
+                // Play evil laugh when the boss shuffles
+                laughSound.currentTime = 0;
+                laughSound.play().catch(error => {
+                    console.log("Laugh sound error:", error);
+                });
+
+                // Play shuffle sound effect
+                shuffleSound.currentTime = 0;
+                shuffleSound.play().catch(error => {
+                    console.log("Shuffle sound error:", error);
+                });
+
+            // Play secshuffle sound effect
+                secshuffSound.currentTime = 0;
+                secshuffSound.play().catch(error => {
+                    console.log("Shuffle sound error:", error);
+                });
 
         const cardContainer = cards[0].parentElement;
         const currentOrder = Array.from(cardContainer.querySelectorAll(".card"));
