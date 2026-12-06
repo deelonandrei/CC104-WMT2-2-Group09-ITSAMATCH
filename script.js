@@ -156,8 +156,12 @@ restartButton.addEventListener("click", () => {
     });
 
     resetCards();
-    if (currentLevel === 5) {
+   if (currentLevel === 5) {
     startBossShuffle();
+    startLevel5Timer();
+
+    bossMusic.currentTime = 0;
+    bossMusic.play();
 }
 
     }, 600);
@@ -255,6 +259,7 @@ nextLevelButton.addEventListener("click", () => {
     if (currentLevel === 5) {
     startBossShuffle();
     startLevel5Timer();
+    
 } else {
     stopBossShuffle();
     clearInterval(level5TimerInterval);
@@ -788,10 +793,15 @@ if (matchedPairs === 6) {
 
         // Show GAME OVER
         gameOverMessage.style.display = "block";
+        clearInterval(level5TimerInterval);
+        stopBossShuffle();
 
         // Play Game Over Sound
         gameOverSound.currentTime = 0;
         gameOverSound.play();
+        setTimeout(() => {
+        restartButton.click();
+        }, 3000);
 
         // Stop the game
         lockBoard = true;
@@ -951,11 +961,26 @@ function startLevel5Timer() {
     updateTimerDisplay();
 
     level5TimerInterval = setInterval(() => {
-        if (level5Time > 0) {
-            level5Time--;
-            updateTimerDisplay();
-        } else {
-            clearInterval(level5TimerInterval);
-        }
-    }, 1000);
+    if (level5Time > 0) {
+        level5Time--;
+        updateTimerDisplay();
+    }
+
+    if (level5Time <= 0 && currentLevel === 5 && !levelCompleted) {
+        clearInterval(level5TimerInterval);
+        stopBossShuffle();
+
+        gameOverMessage.style.display = "block";
+        lockBoard = true;
+
+        gameMusic.pause();
+        bossMusic.pause();
+
+        gameOverSound.currentTime = 0;
+        gameOverSound.play();
+        setTimeout(() => {
+        restartButton.click();
+        }, 3000);
+    }
+}, 1000);
 }
