@@ -1369,9 +1369,23 @@ body.game-started .game-back-button {
         8px 8px 0 #000000,
         0 0 35px #ffd700;
 
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    
     z-index: 200;
 
     animation: congratulationsEntrance 1s ease-out forwards;
+}
+
+/* CONGRATULATIONS INTERACTION */
+.win-message:hover {
+    filter: brightness(1.2);
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+.win-message:active {
+    transform: translate(-50%, -50%) scale(0.95);
 }
 
 /* CONGRATULATIONS ENTRANCE */
