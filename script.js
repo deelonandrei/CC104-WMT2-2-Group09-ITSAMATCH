@@ -875,8 +875,6 @@ function startBossShuffle() {
 
         if (currentLevel !== 5 || levelCompleted) return;
 
-        // Wait if player is currently selecting cards
-        if (lockBoard) return;
 
         // Play boss shuffle sounds
         laughSound.currentTime = 0;
@@ -943,7 +941,7 @@ function stopBossShuffle() {
 function startLevel5Timer() {
     clearInterval(level5TimerInterval);
 
-    level5Time = 300;
+    level5Time = 120;
     level5TimerDisplay.style.display = "block";
 
     function updateTimerDisplay() {
