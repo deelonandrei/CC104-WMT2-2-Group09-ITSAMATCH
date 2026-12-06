@@ -799,9 +799,6 @@ if (matchedPairs === 6) {
         // Play Game Over Sound
         gameOverSound.currentTime = 0;
         gameOverSound.play();
-        setTimeout(() => {
-        restartButton.click();
-        }, 3000);
 
         // Stop the game
         lockBoard = true;
@@ -978,9 +975,6 @@ function startLevel5Timer() {
 
         gameOverSound.currentTime = 0;
         gameOverSound.play();
-        setTimeout(() => {
-        restartButton.click();
-        }, 3000);
     }
 }, 1000);
 }
