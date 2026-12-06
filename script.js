@@ -854,7 +854,8 @@ function showBossMessage() {
     }, 3000);
 }
 
-// LEVEL 5 BOSS: Shuffle unmatched card positions every 5 seconds
+
+// LEVEL 5 BOSS SHUFFLE
 let bossShuffleInterval = null;
 
 function startBossShuffle() {
@@ -865,80 +866,72 @@ function startBossShuffle() {
 
     bossShuffleInterval = setInterval(() => {
 
-        if (currentLevel !== 5 || levelCompleted ||
-            lockBoard || firstCard || secondCard) return;
+        if (currentLevel !== 5 || levelCompleted) return;
 
-                // Play evil laugh when the boss shuffles
-                laughSound.currentTime = 0;
-                laughSound.play().catch(error => {
-                    console.log("Laugh sound error:", error);
-                });
+        // Wait if player is currently selecting cards
+        if (lockBoard) return;
 
-                // Play shuffle sound effect
-                shuffleSound.currentTime = 0;
-                shuffleSound.play().catch(error => {
-                    console.log("Shuffle sound error:", error);
-                });
+        // Play boss shuffle sounds
+        laughSound.currentTime = 0;
+        laughSound.play();
 
-            // Play secshuffle sound effect
-                secshuffSound.currentTime = 0;
-                secshuffSound.play().catch(error => {
-                    console.log("Shuffle sound error:", error);
-                });
+        shuffleSound.currentTime = 0;
+        shuffleSound.play();
+
+        secshuffSound.currentTime = 0;
+        secshuffSound.play();
 
         const cardContainer = cards[0].parentElement;
-        const currentOrder = Array.from(cardContainer.querySelectorAll(".card"));
 
-        // Get only unmatched cards
+        // Get current card positions
+        const currentOrder = Array.from(
+            cardContainer.querySelectorAll(".card")
+        );
+
+        // Get unmatched cards only
         const unmatchedCards = currentOrder.filter(card =>
             !card.classList.contains("matched")
         );
 
         // Shuffle unmatched cards
         for (let i = unmatchedCards.length - 1; i > 0; i--) {
+
             const randomIndex = Math.floor(Math.random() * (i + 1));
 
             [unmatchedCards[i], unmatchedCards[randomIndex]] =
-                [unmatchedCards[randomIndex], unmatchedCards[i]];
+            [unmatchedCards[randomIndex], unmatchedCards[i]];
+
         }
 
-
-        // Keep matched cards in their original positions
-        let nextIndex = 0;
-
-        const newOrder = currentOrder.map(card =>
-            card.classList.contains("matched")
-                ? card
-                : unmatchedCards[nextIndex++]
-        );
-
-       // Keep matched cards fixed in their positions
-        const slots = Array.from(cardContainer.children);
-
+        // Keep matched cards in their positions
         let unmatchedIndex = 0;
 
-        slots.forEach((card, index) => {
-        if (!card.classList.contains("matched")) {
-        slots[index] = unmatchedCards[unmatchedIndex++];
-    }
-});
+        const newOrder = currentOrder.map(card => {
 
-        // Reorder only unmatched cards
-        slots.forEach((card, index) => {
-        if (!card.classList.contains("matched")) {
-        cardContainer.appendChild(card);
-    }
-});
+            if (card.classList.contains("matched")) {
+                return card;
+            }
+
+            return unmatchedCards[unmatchedIndex++];
+        });
+
+        // Apply new card positions
+        newOrder.forEach(card => {
+            cardContainer.appendChild(card);
+        });
 
     }, 5000);
 }
 
 function stopBossShuffle() {
+
     if (bossShuffleInterval !== null) {
         clearInterval(bossShuffleInterval);
         bossShuffleInterval = null;
     }
+
 }
+
 
 function startLevel5Timer() {
     clearInterval(level5TimerInterval);
