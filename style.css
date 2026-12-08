@@ -1045,6 +1045,66 @@ body.game-started .game-back-button {
     z-index: 100;
 }
 
+/* RESULTS PANEL */
+.results-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+
+    width: 90%;
+    max-width: 900px;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    font-family: 'PixelGame', sans-serif;
+    color: #ffcf70;
+    text-shadow: 3px 3px #000000;
+
+    box-sizing: border-box;
+}
+
+/* BOSS TITLE BOX */
+.boss-title-box {
+    background: #350a66;
+    border: 3px solid #ffcf70;
+    border-radius: 10px;
+    padding: 20px 35px;
+
+    box-shadow:
+        0 5px 0 #1b1038,
+        0 0 10px rgba(255, 207, 112, 0.3);
+
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* BOSS COMPLETED TITLE */
+.boss-completed-title {
+    font-family: 'PixelGame', sans-serif;
+    font-size: 70px;
+    color: #ffcf70;
+    text-shadow: 3px 3px #000000;
+    margin: 0;
+}
+
+/* FINAL RESULTS BOX */
+.final-results-box {
+    background: #350a66;
+    border: 3px solid #ffcf70;
+    border-radius: 10px;
+    padding: 25px 35px;
+
+    box-shadow:
+        0 5px 0 #1b1038,
+        0 0 10px rgba(255, 207, 112, 0.3);
+
+    text-align: center;
+    box-sizing: border-box;
+}
+
 /* LEVEL 5 TIMER */
 .level5-timer {
     display: none;
