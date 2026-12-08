@@ -138,6 +138,7 @@ restartButton.addEventListener("click", () => {
     // Reset score and moves
     score = 0;
     totalAccumulatedScore = 0;
+    totalMoves = 0;
     moves = 0;
     matchedPairs = 0;
 
@@ -661,6 +662,7 @@ const scoreDisplay = document.getElementById("score");
 const totalScoreDisplay = document.getElementById("totalScore");
 
 let moves = 0;
+let totalMoves = 0;
 const movesDisplay = document.getElementById("moves");
 
 const maxMoves = 15;
@@ -765,6 +767,7 @@ if (matchedPairs === 6) {
         }
 
         totalAccumulatedScore += score;
+        totalMoves += moves;
         totalScoreDisplay.textContent = totalAccumulatedScore;
 
         // Play victory sound only once
@@ -1030,7 +1033,7 @@ function startLevel5Timer() {
         String(minutes).padStart(2, "0") + ":" +
         String(seconds).padStart(2, "0");
 
-    resultMovesDisplay.textContent = moves;
+    resultMovesDisplay.textContent = totalMoves;
 }
 
     // Congratulations Button
