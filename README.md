@@ -5,21 +5,18 @@ Wizard-Cat Memory Matching Game
 Course: CC104 – Data Structures and Algorithms
 Section: BSIT WMT 2-2
 
-Group	Group 6
-Members	Deelon, Andrei M.
+Group Group 9 Members
+Josue, Deelon Andrei M.
 Navarrete, Hajie M.
 Reyes, Lindsay B.
 Bibanco, Kevin Clyde D.
 
-Submitted to: Mr. Jacson Soriano
+Submitted to: Mr. Jackson Soriano
 Date of Submission: 
-
-
-
-
 
 I.	Introduction 
 IT'S A MATCH! is a browser-based memory matching game with a wizard-cat and pixel-art theme. Players flip two cards at a time and try to find matching pictures. The game challenges players to remember the cards they have already seen while progressing through different levels.
+
 The project applies programming concepts related to Data Structures and Algorithms to an interactive game. JavaScript manages the cards, checks selected pairs, updates the score and moves, and controls the game's progress. The interface is built with HTML and styled with CSS.
 
 II.	Objectives
@@ -28,7 +25,7 @@ II.	Objectives
 3.	Progress through the game's levels while managing moves and remaining lives.
 4.	Demonstrate how programming logic and data handling can be used in an interactive browser game.
 
-III.	Game Description 
+III. Game Description 
 IT'S A MATCH! is an interactive memory matching game where players reveal two cards at a time to find pictures that belong together. Players must remember the position and appearance of each revealed card. When two cards match, they stay revealed; when they do not match, they turn face down again after a short delay.
 The game features a wizard-cat theme with pixel-art visuals, a main menu, a How to Play screen, and a 12-card game board. Players can track their current score, accumulated score, moves, and remaining lives as they progress through levels. Level 5 includes a boss challenge with a countdown timer. The game also provides restart and next-level controls, sound settings with background music and volume adjustment, a results page after the boss is defeated, and a Thank You page.
 
@@ -46,9 +43,6 @@ IV.	Game Features
 •	Restart and Next Level buttons.
 •	Settings menu with background music and volume controls.
 •	Results page and Thank You page.
-
-
-
 
 V.	Data Structures and Algorithms
 The project applies programming logic commonly used in Data Structures and Algorithms. The JavaScript code manages the card data and game state, processes player selections, compares selected cards, and updates the game display.
@@ -68,7 +62,7 @@ VI.	Technologies
 •	Web browser – used to run and test the game.
 •	GitHub – used for source-code version control and project collaboration.
 
-VII.	Project Structures
+VII. Project Structures
 matching-card-game-TP/
 ├── .vscode/
 ├── asset/
@@ -86,7 +80,7 @@ matching-card-game-TP/
 ├── wizard-cat-bg.png
 └── wooden-game-table.png
 
-VIII.	Game Play Instructions
+VIII. Game Play Instructions
 1.	Open the project's index.html file in a web browser.
 2.	Click START on the main menu to begin the game.
 3.	Select a card to reveal its picture, then select a second card to find its match.
