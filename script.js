@@ -109,10 +109,8 @@ const resultsNextButton = document.getElementById("resultsNextButton");
 
 // Results Score Display
 const resultScoreDisplay = document.getElementById("resultScore");
-const resultTotalScoreDisplay = document.getElementById("resultTotalScore");
 const resultTimeDisplay = document.getElementById("resultTime");
 const resultMovesDisplay = document.getElementById("resultMoves");
-
 const highestScoreResult = document.getElementById("highestScoreResult");
 const finalScoreResult = document.getElementById("finalScoreResult");
 const timeRemainingResult = document.getElementById("timeRemainingResult");
@@ -1024,7 +1022,6 @@ function startLevel5Timer() {
 
     // Display results
     resultScoreDisplay.textContent = finalScore;
-    resultTotalScoreDisplay.textContent = finalScore;
 
     let minutes = Math.floor(level5Time / 60);
     let seconds = level5Time % 60;
