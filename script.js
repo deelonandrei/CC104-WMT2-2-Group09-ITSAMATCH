@@ -759,6 +759,10 @@ if (matchedPairs === 6) {
 
         stopBossShuffle();
 
+        // Stop Boss Fight Background Music after winning
+        bossMusic.pause();
+        bossMusic.currentTime = 0;
+
         // Show LEVEL CLEARED
         victoryMessage.style.display = "block";
 
