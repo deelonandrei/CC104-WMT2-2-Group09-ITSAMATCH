@@ -984,3 +984,17 @@ function startLevel5Timer() {
     }
 }, 1000);
 }
+
+// Congratulations Button
+winMessage.addEventListener("click", () => {
+    playClickSound();
+
+    screenTransition.classList.add("active");
+
+    setTimeout(() => {
+        gameContainer.style.display = "none";
+        document.getElementById("thankYouPage").style.display = "block";
+
+        screenTransition.classList.remove("active");
+    }, 1500);
+});
