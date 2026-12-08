@@ -1500,7 +1500,7 @@ body.game-started .game-back-button {
     width: 100%;
     min-height: 100vh;
 
-    background-image: url("images/wizard-cat-bg.png");
+    background-image: url("wizard-cat-bg.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
