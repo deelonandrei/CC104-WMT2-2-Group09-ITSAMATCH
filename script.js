@@ -98,6 +98,9 @@ const victoryMessage = document.getElementById("victoryMessage");
 const gameOverMessage = document.getElementById("gameOverMessage");
 const bossMessage = document.getElementById("bossMessage");
 const bossContainer = document.getElementById("bossContainer");
+const resultsPage = document.getElementById("resultsPage");
+const resultsNextButton = document.getElementById("resultsNextButton");
+const thankYouPage = document.getElementById("thankYouPage");
 
 // Congratulations Message
 const winMessage = document.getElementById("winMessage");
@@ -992,9 +995,35 @@ winMessage.addEventListener("click", () => {
     screenTransition.classList.add("active");
 
     setTimeout(() => {
+
+        // Hide the game screen
         gameContainer.style.display = "none";
-        document.getElementById("thankYouPage").style.display = "block";
+
+        // Show the results page
+        showGameResults();
+        resultsPage.style.display = "flex";
 
         screenTransition.classList.remove("active");
+
+    }, 1500);
+});
+
+
+// NEXT Button on Results Page
+resultsNextButton.addEventListener("click", () => {
+    playClickSound();
+
+    screenTransition.classList.add("active");
+
+    setTimeout(() => {
+
+        // Hide results page
+        resultsPage.style.display = "none";
+
+        // Show Thank You Page
+        thankYouPage.style.display = "block";
+
+        screenTransition.classList.remove("active");
+
     }, 1500);
 });
