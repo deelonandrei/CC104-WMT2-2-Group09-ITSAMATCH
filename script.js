@@ -57,13 +57,13 @@ function playClickSound() {
 
 // Shuffle Sound Effects
 const laughSound = new Audio("music/evil-laugh.mp3");
-laughSound.volume = 0.5;
+laughSound.volume = 0.8;
 
 const shuffleSound = new Audio("music/boss-power.mp3");
-shuffleSound.volume = 0.2;
+shuffleSound.volume = 0.7;
 
 const secshuffSound = new Audio("music/boss-thunder.mp3");
-secshuffSound.volume = 0.3;
+secshuffSound.volume = 0.7;
 
 // Master Volume
 let masterVolume = 0.5;
