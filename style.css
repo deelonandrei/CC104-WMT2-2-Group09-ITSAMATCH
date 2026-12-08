@@ -1497,25 +1497,19 @@ body.game-started .game-back-button {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    min-height: 100vh;
 
-    background-image: url("wizard-cat-bg.png");
-    background-size: fill;
-    background-position: center;
-    background-repeat: no-repeat;
+    width: 100%;
+    height: 100vh;
+
+    background: transparent;
 
     justify-content: center;
     align-items: center;
+
     z-index: 500;
 }
 
-/* Game Results Page - Hidden by Default */
-.results-page {
-    display: none;
-}
-
-/* Show Results Page Only When Activated */
+/* SHOW RESULTS PAGE */
 .results-page.show {
     display: flex;
 }
