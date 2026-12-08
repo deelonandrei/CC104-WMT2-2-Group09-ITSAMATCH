@@ -107,6 +107,12 @@ const winMessage = document.getElementById("winMessage");
 const resultsPage = document.getElementById("resultsPage");
 const resultsNextButton = document.getElementById("resultsNextButton");
 
+// Results Score Display
+const resultScoreDisplay = document.getElementById("resultScore");
+const resultTotalScoreDisplay = document.getElementById("resultTotalScore");
+const resultTimeDisplay = document.getElementById("resultTime");
+const resultMovesDisplay = document.getElementById("resultMoves");
+
 const highestScoreResult = document.getElementById("highestScoreResult");
 const finalScoreResult = document.getElementById("finalScoreResult");
 const timeRemainingResult = document.getElementById("timeRemainingResult");
@@ -995,8 +1001,8 @@ function startLevel5Timer() {
 }, 1000);
 }
 
-// Save and display game results
-function showGameResults() {
+    // Save and display game results
+    function showGameResults() {
 
     // Get the final accumulated score
     const finalScore = totalAccumulatedScore;
@@ -1017,21 +1023,21 @@ function showGameResults() {
     }
 
     // Display results
-    highestScoreResult.textContent = highestScore;
-    finalScoreResult.textContent = finalScore;
+    resultScoreDisplay.textContent = finalScore;
+    resultTotalScoreDisplay.textContent = finalScore;
 
     let minutes = Math.floor(level5Time / 60);
     let seconds = level5Time % 60;
 
-    timeRemainingResult.textContent =
+    resultTimeDisplay.textContent =
         String(minutes).padStart(2, "0") + ":" +
         String(seconds).padStart(2, "0");
 
-    totalMovesResult.textContent = moves;
+    resultMovesDisplay.textContent = moves;
 }
 
-// Congratulations Button
-winMessage.addEventListener("click", () => {
+    // Congratulations Button
+    winMessage.addEventListener("click", () => {
     playClickSound();
 
     screenTransition.classList.add("active");
@@ -1045,6 +1051,7 @@ winMessage.addEventListener("click", () => {
         winMessage.style.display = "none";
 
         // Show Results Page
+        showGameResults();
         resultsPage.style.display = "flex";
 
         // Remove the black screen
