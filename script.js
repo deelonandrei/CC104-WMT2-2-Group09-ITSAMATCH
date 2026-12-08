@@ -1041,15 +1041,17 @@ winMessage.addEventListener("click", () => {
         // Hide the game screen
         gameContainer.style.display = "none";
 
-        // Show the results page
-        showGameResults();
+        // Hide Congratulations
+        winMessage.style.display = "none";
+
+        // Show Results Page
         resultsPage.style.display = "flex";
 
+        // Remove the black screen
         screenTransition.classList.remove("active");
 
     }, 1500);
 });
-
 
 // NEXT Button on Results Page
 resultsNextButton.addEventListener("click", () => {
