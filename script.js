@@ -98,12 +98,19 @@ const victoryMessage = document.getElementById("victoryMessage");
 const gameOverMessage = document.getElementById("gameOverMessage");
 const bossMessage = document.getElementById("bossMessage");
 const bossContainer = document.getElementById("bossContainer");
-const resultsPage = document.getElementById("resultsPage");
-const resultsNextButton = document.getElementById("resultsNextButton");
 const thankYouPage = document.getElementById("thankYouPage");
 
 // Congratulations Message
 const winMessage = document.getElementById("winMessage");
+
+// Game Results Page
+const resultsPage = document.getElementById("resultsPage");
+const resultsNextButton = document.getElementById("resultsNextButton");
+
+const highestScoreResult = document.getElementById("highestScoreResult");
+const finalScoreResult = document.getElementById("finalScoreResult");
+const timeRemainingResult = document.getElementById("timeRemainingResult");
+const totalMovesResult = document.getElementById("totalMovesResult");
 
 // Restart Button
 restartButton.addEventListener("click", () => {
@@ -986,6 +993,41 @@ function startLevel5Timer() {
         gameOverSound.play();
     }
 }, 1000);
+}
+
+// Save and display game results
+function showGameResults() {
+
+    // Get the final accumulated score
+    const finalScore = totalAccumulatedScore;
+
+    // Get the saved highest score
+    let highestScore = Number(
+        localStorage.getItem("matchingCardHighestScore")
+    ) || 0;
+
+    // Update highest score if needed
+    if (finalScore > highestScore) {
+        highestScore = finalScore;
+
+        localStorage.setItem(
+            "matchingCardHighestScore",
+            highestScore
+        );
+    }
+
+    // Display results
+    highestScoreResult.textContent = highestScore;
+    finalScoreResult.textContent = finalScore;
+
+    let minutes = Math.floor(level5Time / 60);
+    let seconds = level5Time % 60;
+
+    timeRemainingResult.textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+
+    totalMovesResult.textContent = moves;
 }
 
 // Congratulations Button
