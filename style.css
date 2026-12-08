@@ -1483,9 +1483,10 @@ body.game-started .game-back-button {
     height: 100vh;
 
     background-image: url("images/thank-you.png");
-    background-size: cover;
+    background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
+    background-color: #260b70;
 
     z-index: 100000;
 }
