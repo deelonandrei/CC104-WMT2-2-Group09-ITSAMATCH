@@ -123,12 +123,13 @@ restartButton.addEventListener("click", () => {
 
     // Reset score and moves
     score = 0;
+    totalAccumulatedScore = 0;
     moves = 0;
     matchedPairs = 0;
 
-    scoreDisplay.textContent = score;
-    updateMovesDisplay();
+    scoreDisplay.textContent = 0;
     totalScoreDisplay.textContent = 0;
+    updateMovesDisplay();
 
     // Reset lives
     lives = 9;
@@ -235,7 +236,7 @@ nextLevelButton.addEventListener("click", () => {
     // Reset score, moves, and lives
     score = 0;
     scoreDisplay.textContent = 0;
-    totalScoreDisplay.textContent = 0;
+   
 
     moves = 0;
     updateMovesDisplay();
@@ -641,6 +642,7 @@ updateLivesDisplay();
 
 // SCOREBOARD
 let score = 0;
+let totalAccumulatedScore = 0;
 const scoreDisplay = document.getElementById("score");
 const totalScoreDisplay = document.getElementById("totalScore");
 
@@ -748,7 +750,8 @@ if (matchedPairs === 6) {
             updateScore(-10);
         }
 
-        totalScoreDisplay.textContent = score;
+        totalAccumulatedScore += score;
+        totalScoreDisplay.textContent = totalAccumulatedScore;
 
         // Play victory sound only once
         playVictorySound();
@@ -758,6 +761,11 @@ if (matchedPairs === 6) {
         clearInterval(level5TimerInterval);
 
         stopBossShuffle();
+        // Stop Boss Fight Music after winning
+        if (currentLevel === 5) {
+        bossMusic.pause();
+        bossMusic.currentTime = 0;
+        }
 
         // Show LEVEL CLEARED
         victoryMessage.style.display = "block";
