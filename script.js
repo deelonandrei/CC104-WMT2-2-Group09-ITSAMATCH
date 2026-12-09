@@ -107,10 +107,17 @@ const winMessage = document.getElementById("winMessage");
 const resultsPage = document.getElementById("resultsPage");
 const resultsNextButton = document.getElementById("resultsNextButton");
 
+<<<<<<< HEAD
 // Game Results Sound
 const gameResultsSound = new Audio("music/game-result.mp3");
 gameResultsSound.volume = 0.8;
 
+=======
+// Results Score Display
+const resultScoreDisplay = document.getElementById("resultScore");
+const resultTimeDisplay = document.getElementById("resultTime");
+const resultMovesDisplay = document.getElementById("resultMoves");
+>>>>>>> 49f2a2af240f9c53b2b505d626cea6a962d719cb
 const highestScoreResult = document.getElementById("highestScoreResult");
 const finalScoreResult = document.getElementById("finalScoreResult");
 const timeRemainingResult = document.getElementById("timeRemainingResult");
@@ -143,6 +150,7 @@ restartButton.addEventListener("click", () => {
     // Reset score and moves
     score = 0;
     totalAccumulatedScore = 0;
+    totalMoves = 0;
     moves = 0;
     matchedPairs = 0;
 
@@ -666,6 +674,7 @@ const scoreDisplay = document.getElementById("score");
 const totalScoreDisplay = document.getElementById("totalScore");
 
 let moves = 0;
+let totalMoves = 0;
 const movesDisplay = document.getElementById("moves");
 
 const maxMoves = 15;
@@ -770,6 +779,7 @@ if (matchedPairs === 6) {
         }
 
         totalAccumulatedScore += score;
+        totalMoves += moves;
         totalScoreDisplay.textContent = totalAccumulatedScore;
 
         // Play victory sound only once
@@ -1004,8 +1014,8 @@ function startLevel5Timer() {
 }, 1000);
 }
 
-// Save and display game results
-function showGameResults() {
+    // Save and display game results
+    function showGameResults() {
 
     // Get the final accumulated score
     const finalScore = totalAccumulatedScore;
@@ -1026,21 +1036,20 @@ function showGameResults() {
     }
 
     // Display results
-    highestScoreResult.textContent = highestScore;
-    finalScoreResult.textContent = finalScore;
+    resultScoreDisplay.textContent = finalScore;
 
     let minutes = Math.floor(level5Time / 60);
     let seconds = level5Time % 60;
 
-    timeRemainingResult.textContent =
+    resultTimeDisplay.textContent =
         String(minutes).padStart(2, "0") + ":" +
         String(seconds).padStart(2, "0");
 
-    totalMovesResult.textContent = moves;
+    resultMovesDisplay.textContent = totalMoves;
 }
 
-// Congratulations Button
-winMessage.addEventListener("click", () => {
+    // Congratulations Button
+    winMessage.addEventListener("click", () => {
     playClickSound();
 
     // Play Game Results Sound
@@ -1060,6 +1069,7 @@ winMessage.addEventListener("click", () => {
         winMessage.style.display = "none";
 
         // Show Results Page
+        showGameResults();
         resultsPage.style.display = "flex";
 
         // Remove the black screen
