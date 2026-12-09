@@ -107,10 +107,19 @@ const winMessage = document.getElementById("winMessage");
 const resultsPage = document.getElementById("resultsPage");
 const resultsNextButton = document.getElementById("resultsNextButton");
 
+// Game Results Sound
+const gameResultsSound = new Audio("music/game-result.mp3");
+gameResultsSound.volume = 0.8;
+
 const highestScoreResult = document.getElementById("highestScoreResult");
 const finalScoreResult = document.getElementById("finalScoreResult");
 const timeRemainingResult = document.getElementById("timeRemainingResult");
 const totalMovesResult = document.getElementById("totalMovesResult");
+
+// Thank You Page Music
+const thankYouMusic = new Audio("music/congratulations.mp3");
+thankYouMusic.loop = true;
+thankYouMusic.volume = 0.8;
 
 // Restart Button
 restartButton.addEventListener("click", () => {
@@ -1034,6 +1043,12 @@ function showGameResults() {
 winMessage.addEventListener("click", () => {
     playClickSound();
 
+    // Play Game Results Sound
+    gameResultsSound.currentTime = 0;
+    gameResultsSound.play().catch(error => {
+        console.log("Game Results sound error:", error);
+    });
+
     screenTransition.classList.add("active");
 
     setTimeout(() => {
@@ -1057,6 +1072,10 @@ winMessage.addEventListener("click", () => {
 resultsNextButton.addEventListener("click", () => {
     playClickSound();
 
+    // Stop Game Results Sound
+    gameResultsSound.pause();
+    gameResultsSound.currentTime = 0;
+
     screenTransition.classList.add("active");
 
     setTimeout(() => {
@@ -1066,6 +1085,12 @@ resultsNextButton.addEventListener("click", () => {
 
         // Show Thank You Page
         thankYouPage.style.display = "block";
+
+        // Play Thank You Page Music
+        thankYouMusic.currentTime = 0;
+        thankYouMusic.play().catch(error => {
+            console.log("Thank You music error:", error);
+        });
 
         screenTransition.classList.remove("active");
 

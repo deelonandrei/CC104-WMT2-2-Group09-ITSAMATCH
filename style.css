@@ -1515,3 +1515,89 @@ body.game-started .game-back-button {
 }
 
 
+/* GAME RESULTS PAGE */
+.results-page {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    background: #211b3c;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 100000;
+}
+
+/* RESULTS PANEL */
+.results-panel {
+    background: linear-gradient(180deg, #7135a8, #35135f);
+
+    border: 6px solid #ffe27a;
+    box-shadow: 8px 8px #000000;
+
+    padding: 40px;
+    width: 650px;
+
+    color: white;
+    text-align: center;
+}
+
+/* RESULTS TITLE */
+.results-panel h2 {
+    font-family: 'PixelGame', sans-serif;
+    font-size: 40px;
+    color: #ffe27a;
+}
+
+/* RESULTS GRID */
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.result-item {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    background: #211638;
+    border: 3px solid #ffe27a;
+    padding: 20px;
+}
+
+.result-item span {
+    font-size: 17px;
+    color: #ffe27a;
+}
+
+.result-item strong {
+    font-size: 35px;
+    color: white;
+}
+
+/* NEXT BUTTON */
+.results-next-button {
+    font-family: 'PixelGame', sans-serif;
+    font-size: 30px;
+
+    padding: 15px 55px;
+
+    color: #211b3c;
+    background: white;
+
+    border: 4px solid #ffe27a;
+    cursor: pointer;
+}
+
+.results-next-button:hover {
+    transform: scale(1.05);
+}
+
+
+
