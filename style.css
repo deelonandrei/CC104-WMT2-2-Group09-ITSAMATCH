@@ -1618,7 +1618,11 @@ body.game-started .game-back-button {
     width: 100%;
     height: 100vh;
 
-    background: #211b3c;
+    background-color: #211b3c;
+    background-image: url("wizard-cat-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 
     justify-content: center;
     align-items: center;
@@ -1626,90 +1630,235 @@ body.game-started .game-back-button {
     z-index: 100000;
 }
 
+
 /* RESULTS PANEL */
 .results-panel {
-    background: linear-gradient(180deg, #7135a8, #35135f);
+    position: relative;
+    width: 720px;
+    max-width: 90%;
+    padding: 35px 45px;
+
+    background: linear-gradient(
+        180deg,
+        #57308c,
+        #28134d
+    );
 
     border: 6px solid #ffe27a;
-    box-shadow: 8px 8px #000000;
+    outline: 5px solid #24113f;
 
-    padding: 40px;
-    width: 650px;
+    box-shadow:
+        0 0 0 9px #a66be8,
+        0 0 30px #d9a8ff,
+        12px 12px 0 #100820;
 
     color: white;
     text-align: center;
+
+    animation: resultsEntrance 0.7s ease-out;
+}
+
+/* DECORATIVE TOP LINE */
+.results-panel::before {
+    content: "✦ ✧ ✦ ✧ ✦";
+    display: block;
+    margin-bottom: 12px;
+
+    color: #ffe27a;
+    font-size: 25px;
+    letter-spacing: 8px;
 }
 
 /* RESULTS TITLE */
 .results-panel h2 {
     font-family: 'PixelGame', sans-serif;
-    font-size: 40px;
+    font-size: 42px;
     color: #ffe27a;
+
+    margin: 10px 0 25px;
+
+    text-shadow:
+        4px 4px 0 #271044,
+        0 0 15px #ffdf75;
 }
 
 /* RESULTS GRID */
 .results-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-    margin: 35px 0;
+    gap: 20px;
+
+    margin: 30px 0;
 }
 
+/* INDIVIDUAL RESULT CARDS */
 .result-item {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
 
-    background: #211638;
+    min-height: 115px;
+    padding: 18px;
+
+    background: linear-gradient(
+        180deg,
+        #30204f,
+        #1b1232
+    );
+
     border: 3px solid #ffe27a;
-    padding: 20px;
+    box-shadow: 5px 5px 0 #12091f;
+
+    transition: transform 0.2s ease;
 }
 
+.result-item:hover {
+    transform: translateY(-5px);
+}
+
+/* RESULT LABELS */
 .result-item span {
-    font-size: 17px;
+    font-family: 'PixelGame', sans-serif;
+    font-size: 15px;
     color: #ffe27a;
 }
 
+/* RESULT NUMBERS */
 .result-item strong {
-    font-size: 35px;
+    font-family: 'PixelGame', sans-serif;
+    font-size: 38px;
     color: white;
+
+    text-shadow:
+        3px 3px 0 #6c3caa,
+        0 0 12px #c99aff;
+}
+
+/* BUTTON CONTAINER */
+.results-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+
+    margin-top: 25px;
+}
+
+/* BACK BUTTON */
+.results-page .back-button {
+    font-family: 'PixelGame', sans-serif;
+    font-size: 23px;
+
+    padding: 14px 35px;
+    margin: 0;
+
+    color: white;
+    background: #57308c;
+
+    border: 4px solid #ffe27a;
+    box-shadow: 5px 5px 0 #160b29;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.results-page .back-button:hover {
+    transform: translateY(-4px);
+    background: #7545ad;
 }
 
 /* NEXT BUTTON */
 .results-next-button {
     font-family: 'PixelGame', sans-serif;
-    font-size: 30px;
+    font-size: 23px;
 
-    padding: 15px 55px;
+    padding: 14px 45px;
 
-    color: #211b3c;
-    background: white;
+    color: #291747;
+    background: #ffe27a;
 
-    border: 4px solid #ffe27a;
+    border: 4px solid white;
+    box-shadow: 5px 5px 0 #160b29;
+
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .results-next-button:hover {
-    transform: scale(1.05);
+    transform: translateY(-4px) scale(1.04);
+    background: #fff1ad;
 }
 
-/* Results and Thank You Back Buttons */
-.results-page .back-button {
-    margin-top: 15px;
-    border: 4px solid #ffe27a;
+/* RESULTS ENTRANCE ANIMATION */
+@keyframes resultsEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 
+/* SMALLER SCREENS */
+@media (max-width: 650px) {
+    .results-panel {
+        padding: 25px 18px;
+    }
+
+    .results-panel h2 {
+        font-size: 28px;
+    }
+
+    .results-grid {
+        gap: 12px;
+    }
+
+    .result-item {
+        padding: 12px 5px;
+    }
+
+    .result-item span {
+        font-size: 11px;
+    }
+
+    .result-item strong {
+        font-size: 27px;
+    }
+
+    .results-buttons {
+        gap: 12px;
+    }
+
+    .results-page .back-button,
+    .results-next-button {
+        font-size: 17px;
+        padding: 12px 20px;
+    }
+}
+
+/* THANK YOU PAGE BACK BUTTON */
 .thank-you-page .back-button {
-    position: absolute;
-    bottom: 35px;
-    left: 50%;
+    position: fixed;
+    top: auto;
+    bottom: 15px;
+    left: 100px;
+    right: auto;
+
     transform: translateX(-50%);
-    border: 4px solid #ffe27a;
+
+    z-index: 1001;
 }
 
+/* BACK BUTTON HOVER */
 .thank-you-page .back-button:hover {
     transform: translateX(-50%) scale(1.05);
 }
+
 
 
 

@@ -1014,8 +1014,9 @@ function startLevel5Timer() {
 }, 1000);
 }
 
-    // Save and display game results
-    function showGameResults() {
+    
+// Save and display game results
+function showGameResults() {
 
     // Get the final accumulated score
     const finalScore = totalAccumulatedScore;
@@ -1035,18 +1036,20 @@ function startLevel5Timer() {
         );
     }
 
-    // Display results
-    resultScoreDisplay.textContent = finalScore;
+    // Display the scores using the correct HTML IDs
+    highestScoreResult.textContent = highestScore;
+    finalScoreResult.textContent = finalScore;
+    totalMovesResult.textContent = totalMoves;
 
+    // Display remaining time
     let minutes = Math.floor(level5Time / 60);
     let seconds = level5Time % 60;
 
-    resultTimeDisplay.textContent =
+    timeRemainingResult.textContent =
         String(minutes).padStart(2, "0") + ":" +
         String(seconds).padStart(2, "0");
-
-    resultMovesDisplay.textContent = totalMoves;
 }
+
 
     // Congratulations Button
     winMessage.addEventListener("click", () => {
@@ -1139,7 +1142,12 @@ function returnToMainMenu() {
         document.body.classList.remove("game-started");
         document.body.classList.remove("how-to-play-open");
 
-        gameContainer.style.display = "none";
+        // Allow the player to click START again
+        startButton.disabled = false;
+
+        // Remove the hidden inline display setting
+        gameContainer.style.display = "";
+        gameContainer.classList.remove("show-cards");
 
         // Play Main Menu Music
         backgroundMusic.currentTime = 0;
@@ -1156,5 +1164,29 @@ function returnToMainMenu() {
 // Results Back Button
 resultsBackButton.addEventListener("click", returnToMainMenu);
 
-// Thank You Back Button
-thankYouBackButton.addEventListener("click", returnToMainMenu);
+// Thank You Back Button - Play Again
+thankYouBackButton.addEventListener("click", () => {
+
+    returnToMainMenu();
+
+    // Reset the game to Level 1
+    currentLevel = 1;
+    levelDisplay.textContent = "LEVEL 1";
+
+    // Enable the START button again
+    startButton.disabled = false;
+
+    // Reset game messages
+    victoryMessage.style.display = "none";
+    gameOverMessage.style.display = "none";
+    winMessage.style.display = "none";
+    bossMessage.style.display = "none";
+
+    // Hide the final boss
+    bossContainer.style.display = "none";
+
+    // Stop boss effects and timer
+    stopBossShuffle();
+    clearInterval(level5TimerInterval);
+
+});
