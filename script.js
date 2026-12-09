@@ -107,17 +107,15 @@ const winMessage = document.getElementById("winMessage");
 const resultsPage = document.getElementById("resultsPage");
 const resultsNextButton = document.getElementById("resultsNextButton");
 
-<<<<<<< HEAD
 // Game Results Sound
 const gameResultsSound = new Audio("music/game-result.mp3");
 gameResultsSound.volume = 0.8;
 
-=======
 // Results Score Display
 const resultScoreDisplay = document.getElementById("resultScore");
 const resultTimeDisplay = document.getElementById("resultTime");
 const resultMovesDisplay = document.getElementById("resultMoves");
->>>>>>> 49f2a2af240f9c53b2b505d626cea6a962d719cb
+
 const highestScoreResult = document.getElementById("highestScoreResult");
 const finalScoreResult = document.getElementById("finalScoreResult");
 const timeRemainingResult = document.getElementById("timeRemainingResult");
@@ -424,6 +422,8 @@ function updateVolume() {
     backgroundMusic.volume = masterVolume;
     gameMusic.volume = masterVolume;
     bossMusic.volume = masterVolume;
+    gameResultsSound.volume = masterVolume;
+    thankYouMusic.volume = masterVolume;
 
     // Update percentage text
     volumeValue.textContent = volumeSlider.value + "%";
@@ -1106,3 +1106,55 @@ resultsNextButton.addEventListener("click", () => {
 
     }, 1500);
 });
+
+// Results and Thank You Back Buttons
+const resultsBackButton = document.getElementById("resultsBackButton");
+const thankYouBackButton = document.getElementById("thankYouBackButton");
+
+// Return to Main Menu
+function returnToMainMenu() {
+
+    playClickSound();
+
+    screenTransition.classList.add("active");
+
+    setTimeout(() => {
+
+        // Hide Results and Thank You pages
+        resultsPage.style.display = "none";
+        thankYouPage.style.display = "none";
+
+        // Stop Results and Thank You music
+        gameResultsSound.pause();
+        gameResultsSound.currentTime = 0;
+
+        thankYouMusic.pause();
+        thankYouMusic.currentTime = 0;
+
+        // Stop gameplay music
+        gameMusic.pause();
+        bossMusic.pause();
+
+        // Return to Main Menu
+        document.body.classList.remove("game-started");
+        document.body.classList.remove("how-to-play-open");
+
+        gameContainer.style.display = "none";
+
+        // Play Main Menu Music
+        backgroundMusic.currentTime = 0;
+        backgroundMusic.play().catch(error => {
+            console.log("Menu music error:", error);
+        });
+
+        // Remove black transition
+        screenTransition.classList.remove("active");
+
+    }, 1500);
+}
+
+// Results Back Button
+resultsBackButton.addEventListener("click", returnToMainMenu);
+
+// Thank You Back Button
+thankYouBackButton.addEventListener("click", returnToMainMenu);

@@ -87,7 +87,7 @@ p {
     position: fixed;
     bottom: 35px;
     left: 35px;
-    z-index: 1000;
+    z-index: 99998;
 }
 
 /* Settings button */
@@ -1691,6 +1691,24 @@ body.game-started .game-back-button {
 
 .results-next-button:hover {
     transform: scale(1.05);
+}
+
+/* Results and Thank You Back Buttons */
+.results-page .back-button {
+    margin-top: 15px;
+    border: 4px solid #ffe27a;
+}
+
+.thank-you-page .back-button {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 4px solid #ffe27a;
+}
+
+.thank-you-page .back-button:hover {
+    transform: translateX(-50%) scale(1.05);
 }
 
 
