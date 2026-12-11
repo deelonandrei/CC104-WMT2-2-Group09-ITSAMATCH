@@ -1145,6 +1145,12 @@ function returnToMainMenu() {
         // Allow the player to click START again
         startButton.disabled = false;
 
+        // Reset Boss Level Timer
+        clearInterval(level5TimerInterval);
+        level5TimerDisplay.style.display = "none";
+        level5Time = 120;
+        level5TimerDisplay.textContent = "02:00";
+
         // Remove the hidden inline display setting
         gameContainer.style.display = "";
         gameContainer.classList.remove("show-cards");
@@ -1173,6 +1179,20 @@ thankYouBackButton.addEventListener("click", () => {
     currentLevel = 1;
     levelDisplay.textContent = "LEVEL 1";
 
+    // Reset all scores, moves, and lives
+    score = 0;
+    totalAccumulatedScore = 0;
+    totalMoves = 0;
+    moves = 0;
+    matchedPairs = 0;
+
+    scoreDisplay.textContent = 0;
+    totalScoreDisplay.textContent = 0;
+    updateMovesDisplay();
+
+    lives = 9;
+    updateLivesDisplay();
+
     // Enable the START button again
     startButton.disabled = false;
 
@@ -1188,5 +1208,24 @@ thankYouBackButton.addEventListener("click", () => {
     // Stop boss effects and timer
     stopBossShuffle();
     clearInterval(level5TimerInterval);
+
+    // Hide Boss Level Timer
+    level5TimerDisplay.style.display = "none";
+    level5Time = 120;
+    level5TimerDisplay.textContent = "02:00";
+
+    // Reset all cards to face-down
+    cards.forEach(card => {
+        card.classList.remove("flipped", "matched");
+    });
+
+    // Shuffle cards for the new game
+    cardValues.sort(() => Math.random() - 0.5);
+
+    cards.forEach((card, index) => {
+        updateCardPicture(card, cardValues[index]);
+    });
+
+    resetCards();
 
 });
