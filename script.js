@@ -283,10 +283,12 @@ nextLevelButton.addEventListener("click", () => {
     resetCards();
 
     if (currentLevel === 5) {
+
     startBossShuffle();
     startLevel5Timer();
     
-} else {
+    } else {
+
     stopBossShuffle();
     clearInterval(level5TimerInterval);
     level5TimerDisplay.style.display = "none";
@@ -306,6 +308,48 @@ startButton.addEventListener("click", () => {
     playClickSound();
 
     startButton.disabled = true;
+
+    // Automatically reset Boss Level when returning from Results
+    if (currentLevel === 5) {
+
+        levelCompleted = false;
+        matchedPairs = 0;
+
+        // Reset scores and moves
+        score = 0;
+        totalAccumulatedScore = 0;
+        totalMoves = 0;
+        moves = 0;
+
+        scoreDisplay.textContent = 0;
+        totalScoreDisplay.textContent = 0;
+        updateMovesDisplay();
+
+        // Reset lives
+        lives = 9;
+        updateLivesDisplay();
+
+        // Reset game messages
+        victoryMessage.style.display = "none";
+        gameOverMessage.style.display = "none";
+        winMessage.style.display = "none";
+        showBossMessage();
+        
+        // Reset cards and shuffle
+        cardValues.sort(() => Math.random() - 0.5);
+
+        cards.forEach((card, index) => {
+            card.classList.remove("flipped", "matched");
+            updateCardPicture(card, cardValues[index]);
+        });
+
+        resetCards();
+
+        // Restart Boss Battle timer and shuffle
+        startBossShuffle();
+        startLevel5Timer();
+
+    }
 
      // Stop menu music
     backgroundMusic.pause();
@@ -1200,7 +1244,7 @@ thankYouBackButton.addEventListener("click", () => {
     victoryMessage.style.display = "none";
     gameOverMessage.style.display = "none";
     winMessage.style.display = "none";
-    bossMessage.style.display = "none";
+    showBossMessage();
 
     // Hide the final boss
     bossContainer.style.display = "none";
