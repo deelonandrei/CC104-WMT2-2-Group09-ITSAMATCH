@@ -268,7 +268,7 @@ p {
     height: 10px;
     border-radius: 50%;
     pointer-events: none;
-    z-index: 9999;
+    z-index: 100001;
     animation: explode 0.6s ease-out forwards;
 }
 
@@ -1859,6 +1859,29 @@ body.game-started .game-back-button {
     transform: translateX(-50%) scale(1.05);
 }
 
+/* SCREEN-WIDE CLICK PARTICLES */
+.click-ripple {
+    position: fixed;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: white;
+    pointer-events: none;
+    z-index: 99999;
+    animation: clickBurst 0.6s ease-out forwards;
+}
 
+@keyframes clickBurst {
+    from {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
 
-
+    to {
+        transform: translate(
+            calc(-50% + var(--dx)),
+            calc(-50% + var(--dy))
+        ) scale(0.2);
+        opacity: 0;
+    }
+}

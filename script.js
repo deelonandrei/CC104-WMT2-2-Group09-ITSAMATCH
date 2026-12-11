@@ -334,7 +334,7 @@ startButton.addEventListener("click", () => {
         gameOverMessage.style.display = "none";
         winMessage.style.display = "none";
         showBossMessage();
-        
+
         // Reset cards and shuffle
         cardValues.sort(() => Math.random() - 0.5);
 
